@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f5f7fa" />
+  <title>Рембо Челендж | Чистий стиль</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/flipclock/0.7.8/flipclock.css" />
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: linear-gradient(145deg, #f8fafc 0%, #eef2f5 100%);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1rem;
+    }
+
+    /* Головна панель */
+    .panel {
+      max-width: 680px;
+      width: 100%;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    /* Картки (віджети) — мінімалізм, тіні, плавність */
+    .widget {
+      background: #ffffff;
+      border-radius: 32px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.05), 0 4px 8px rgba(0, 0, 0, 0.02);
+      padding: 1.8rem 1.5rem 1.5rem;
+      transition: all 0.2s ease;
+      border: 1px solid rgba(0, 0, 0, 0.04);
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      grid-template-areas:
+        "top"
+        "center"
+        "bottom";
+      align-items: center;
+      justify-items: center;
+      gap: 0.75rem;
+    }
+
+    .widget:hover {
+      box-shadow: 0 20px 35px rgba(0, 0, 0, 0.08);
+      transform: translateY(-2px);
+    }
+
+    .widget-top {
+      grid-area: top;
+      text-align: center;
+    }
+
+    .widget-center {
+      grid-area: center;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      margin: 0.5rem 0;
+    }
+
+    .widget-bottom {
+      grid-area: bottom;
+      width: 100%;
+    }
+
+    /* Типографіка — стримана, але виразна */
+    .label {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-weight: 600;
+      color: #5b6e8c;
+      margin: 0.15rem 0;
+    }
+
+    .rembo-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #1e2a3e;
+      letter-spacing: -0.3px;
+      margin: 0.2rem 0;
+    }
+
+    /* Кастомізація FlipClock — мінімалістичні цифри */
+    .flip-clock-wrapper {
+      margin: 0 auto;
+      width: fit-content;
+    }
+
+    .flip-clock-wrapper ul {
+      border-radius: 14px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    }
+
+    .flip-clock-wrapper ul li a div div.inn {
+      background-color: #ffffff !important;
+      color: #1e2a3e !important;
+      font-family: 'Inter', monospace !important;
+      font-weight: 700 !important;
+      font-size: 56px !important;
+      text-shadow: none !important;
+      border-radius: 12px !important;
+      box-shadow: inset 0 1px 2px rgba(0,0,0,0.02), 0 1px 2px rgba(0,0,0,0.03) !important;
+    }
+
+    .flip-clock-divider .flip-clock-label {
+      color: #7c8ba0 !important;
+      font-family: 'Inter', sans-serif !important;
+      font-weight: 500;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .flip-clock-dot {
+      background: #cbd5e1 !important;
+    }
+
+    /* Блок damage — окремий стиль */
+    .flip-damage .flip-clock-wrapper ul li a div div.inn {
+      font-size: 64px !important;
+      background: #f1f5f9 !important;
+      color: #0f3b5c !important;
+      font-weight: 800 !important;
+    }
+
+    /* Список умов — мінімалістичні бейджі */
+    .note {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: #2c3e50;
+      background: #f1f5f9;
+      display: inline-block;
+      width: auto;
+      padding: 0.4rem 1rem;
+      border-radius: 40px;
+      margin: 0.2rem;
+      letter-spacing: -0.2px;
+    }
+
+    .note-gradient {
+      background: #eef2ff;
+      color: #1f4a6e;
+      font-weight: 600;
+    }
+
+    /* Анімація зміни дамага (плавне світіння, але без крику) */
+    .flip-damage.increase .flip-clock-wrapper {
+      filter: drop-shadow(0 0 4px #7ab3c8);
+      transition: filter 0.1s;
+    }
+    .flip-damage.decrease .flip-clock-wrapper {
+      filter: drop-shadow(0 0 2px #e2b0b0);
+    }
+
+    /* адаптив */
+    @media (max-width: 560px) {
+      .widget {
+        padding: 1.2rem;
+      }
+      .rembo-title {
+        font-size: 1.2rem;
+      }
+      .flip-clock-wrapper ul li a div div.inn {
+        font-size: 38px !important;
+      }
+      .flip-damage .flip-clock-wrapper ul li a div div.inn {
+        font-size: 42px !important;
+      }
+      .note {
+        font-size: 0.7rem;
+        padding: 0.25rem 0.75rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="panel">
+    <!-- Віджет шкоди (damage) -->
+    <section class="widget" aria-labelledby="w1-title">
+      <div class="widget-top">
+        <div class="label" id="w1-title">🎯 Поточна ціль</div>
+        <div class="label">залишилось настріляти</div>
+      </div>
+      <div class="widget-center">
+        <div class="flip-damage"><div id="damage-clock"></div></div>
+      </div>
+      <div class="widget-bottom">
+        <div class="note note-gradient">👍 +250 урону за лайк YouTube</div>
+        <div class="note note-gradient">📱 +1 урон за 4 "тапи" в TikTok</div>
+        <div class="note note-gradient">💎 +50 урону за 1 грн</div>
+      </div>
+    </section>
+
+    <!-- Віджет таймера -->
+    <section class="widget" aria-labelledby="w2-title">
+      <div class="widget-top">
+        <div class="rembo-title" id="w2-title">⏱️ До кінця челенджу</div>
+        <div class="rembo-title">залишилось часу</div>
+      </div>
+      <div class="widget-center">
+        <div class="flip-clock-wrapper"><div id="flip-clock"></div></div>
+      </div>
+      <div class="widget-bottom"></div>
+    </section>
+  </main>
+
+  <!-- Технічна логіка — НЕ ЗМІНЕНА (повністю оригінальна) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/flipclock/0.7.8/flipclock.min.js"></script>
+  <script>
+    const SHEET_ID = "17phnEn-NW-OnrZg4DcW65r-Xoq6ScsdVjS5yL0SS3fk";
+    const GID = "1630188258";
+
+    async function fetchSingleCell(range) {
+      const url = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?gid=${GID}&range=${range}&tqx=out:json`;
+      const res = await fetch(url);
+      const txt = await res.text();
+      const json = JSON.parse(txt.substring(txt.indexOf('{'), txt.lastIndexOf('}')+1));
+      return json.table.rows[0].c[0]?.v || 0;
+    }
+
+    $(async function () {
+      // Таймер
+      const flipClock = $('#flip-clock').FlipClock(getTimeLeftKyiv(), { clockFace: 'HourlyCounter', countdown: true, autoStart: true });
+      $('.flip-clock-divider.hours .flip-clock-label').text('Години');
+      $('.flip-clock-divider.minutes .flip-clock-label').text('Хвилини');
+      $('.flip-clock-divider.seconds .flip-clock-label').text('Секунди');
+      setInterval(() => { flipClock.setTime(getTimeLeftKyiv()); }, 60000);
+
+      // Дамаг
+      const damageClock = $('#damage-clock').FlipClock(0, { clockFace: 'Counter', autoStart: false });
+      let currentDamage = 0; let interval = null; let inProgress = false;
+      async function animateDamage(newValue) {
+        if (inProgress) clearInterval(interval);
+        if (currentDamage === newValue) return;
+        const step = newValue > currentDamage ? 1 : -1;
+        const container = document.querySelector('.flip-damage');
+        container.classList.toggle('increase', step > 0);
+        container.classList.toggle('decrease', step < 0);
+        inProgress = true;
+        interval = setInterval(() => {
+          currentDamage += step; 
+          damageClock.setTime(currentDamage);
+          if (currentDamage === newValue) {
+            clearInterval(interval); 
+            inProgress = false;
+            setTimeout(() => container.classList.remove('increase', 'decrease'), 800);
+          }
+        }, 2);
+      }
+      async function updateDamage() {
+        try {
+          let raw = await fetchSingleCell('C14');
+          raw = String(raw).replace(/\\s/g,'');
+          const value = parseInt(raw || 0, 10);
+          animateDamage(value);
+        } catch (e) { console.error('Помилка оновлення дамага:', e); }
+      }
+      await updateDamage();
+      setInterval(updateDamage, 15000);
+    });
+
+    function getTimeLeftKyiv() {
+      const now = new Date();
+      const kyiv = new Date(now.toLocaleString('en-US', { timeZone: 'Europe/Kyiv' }));
+      const end = new Date(kyiv); end.setHours(23,59,59,999);
+      return Math.floor((end - kyiv) / 1000);
+    }
+  </script>
+</body>
+</html>
